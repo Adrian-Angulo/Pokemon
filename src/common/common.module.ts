@@ -1,7 +1,10 @@
 import { Module } from '@nestjs/common';
 import { SeedModule } from './seed/seed.module.js';
+import { AxiosAdapter } from './adapters/axios.adapter.js';
 
 @Module({
-  imports: [SeedModule]
+
+  exports: [AxiosAdapter],
+  providers: [AxiosAdapter,]
 })
 export class CommonModule {}
