@@ -13,8 +13,5 @@ export class SeedController {
     return this.seedService.seed();
   }
 
-  @Get('/users')
-  executeSeedUser() {
-    return this.seedService.seedUser();
-  }
+ 
 }
