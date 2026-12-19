@@ -1,4 +1,3 @@
-version: '3'
 services:
   db:
     image: 'mongo:5'
@@ -8,4 +7,7 @@ services:
     environment:
       - MONGO_DATABASE=nest-mongo
     volumes:
-      - ./mongo:/data/db
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
