@@ -14,7 +14,7 @@ import { JoinValidation } from './config/join.validation.js';
 
 @Module({
   imports: [
-    
+
     ConfigModule.forRoot({
       load: [EnvConfig],
       validationSchema: JoinValidation
@@ -22,7 +22,9 @@ import { JoinValidation } from './config/join.validation.js';
     ServeStaticModule.forRoot({
       rootPath: join(import.meta.dirname, '..', 'public'),
     }),
-    MongooseModule.forRoot(process.env.MONGODB  ?? ''),
+    MongooseModule.forRoot(process.env.MONGODB ?? '', {
+      dbName: 'pokemondb'
+    }),
     PokemonModule,
     SeedModule,
     UsersModule,
